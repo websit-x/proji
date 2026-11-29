@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدليل التفاعلي لعرض مشروع FAST-PETase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        fr: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sand: '#faf8f5',
+                        stoneWarm: '#f3efe9',
+                        emeraldDeep: '#065f46',
+                        emeraldSoft: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 290px;
+            max-height: 360px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 330px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-sand text-stone-800 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- Chosen Palette: Warm Neutrals & Calm Botanical Emerald (Sand #faf8f5 background, Stone #f3efe9 cards, Emerald #065f46 & Amber #d97706 accents) -->
+    <!-- Application Structure Plan: Designed a task-oriented 4-part interactive SPA tailored for a student preparing an oral presentation: 1) Interactive French Reading Coach with toggleable Arabic phonetic guides and translations per section, 2) Quantitative Impact Comparison (Chart.js) contrasting natural degradation vs. FAST-PETase speed and thermal efficiency, 3) Interactive 4-Step Class Demo Walkthrough to rehearse the live experiment, and 4) Quick Vocabulary & Pronunciation Flashcards. Chosen because students presenting in a foreign language need segmented audio-visual reading aids alongside conceptual clarity rather than a static wall of text. -->
+    <!-- Visualization & Content Choices: 1) Reading Coach -> Goal: Inform & Train -> Segmented interactive cards with JS show/hide toggles for phonetics & translation -> Reduces cognitive load during rehearsal -> HTML/Tailwind/JS. 2) Degradation Time & Thermal Activity Charts -> Goal: Compare & Change -> Bar chart (log/scaled comparison of 450 years vs 24 hours) and Line chart (enzyme efficiency peaking at 50°C and denaturing above 65°C) -> Reinforces the core scientific numbers from the report -> Chart.js (Canvas). 3) 4-Step Experiment Rehearsal -> Goal: Organize -> Interactive stepper with live status updates -> Prepares the student for classroom demonstration -> HTML/JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-emerald-800 text-white flex items-center justify-center text-lg font-bold shadow-sm">🧪</span>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg text-stone-900 leading-tight">مساعد العرض الشفهي: FAST-PETase</h1>
+                    <p class="text-xs text-stone-500">دليل القراءة بالفرنسية وفهم التجربة التفاعلية</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-semibold">
+                <a href="#coach" class="px-3 py-1.5 rounded-lg bg-stoneWarm hover:bg-emerald-100 text-stone-700 hover:text-emerald-900 transition">مدرب القراءة</a>
+                <a href="#data" class="px-3 py-1.5 rounded-lg bg-stoneWarm hover:bg-emerald-100 text-stone-700 hover:text-emerald-900 transition">الأرقام العلمية</a>
+                <a href="#demo" class="px-3 py-1.5 rounded-lg bg-stoneWarm hover:bg-emerald-100 text-stone-700 hover:text-emerald-900 transition">خطوات التجربة</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+        <!-- Hero Section -->
+        <section class="rounded-3xl bg-stoneWarm border border-stone-200 p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800/10 text-emerald-900 text-xs font-bold">
+                <span>🎯</span>
+                <span>جاهز للتقديم أمام القسم</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-snug">
+                كيف تقدم مشروع <span class="text-emerald-800">إنزيم FAST-PETase</span> بثقة وطلاقة؟
+            </h2>
+            <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-3xl">
+                يجمع هذا التطبيق التفاعلي كل ما تحتاجه لتقديم عرضك باللغة الفرنسية: الفقرة مقسمة إلى ثلاثة أجزاء مع طريقة النطق بالحروف العربية والترجمة الدقيقة، بالإضافة إلى رسوم بيانية توضح سرعة الإنزيم وخطوات التجربة التي ستعرضها أمام زملائك.
+            </p>
+
+            <!-- Key Metrics Summary -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                <div class="rounded-2xl bg-white border border-stone-200/80 p-4 text-center">
+                    <span class="text-xs text-stone-500 block">تاريخ الاكتشاف</span>
+                    <span class="text-lg sm:text-xl font-extrabold text-emerald-800 mt-0.5 block">أفريل 2022</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-stone-200/80 p-4 text-center">
+                    <span class="text-xs text-stone-500 block">مدة تفكيك البلاستيك</span>
+                    <span class="text-lg sm:text-xl font-extrabold text-emerald-800 mt-0.5 block">24 ساعة فقط</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-stone-200/80 p-4 text-center">
+                    <span class="text-xs text-stone-500 block">الحرارة المثالية</span>
+                    <span class="text-lg sm:text-xl font-extrabold text-amber-700 mt-0.5 block">50 درجة مئوية</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-stone-200/80 p-4 text-center">
+                    <span class="text-xs text-stone-500 block">التحليل الطبيعي</span>
+                    <span class="text-lg sm:text-xl font-extrabold text-stone-700 mt-0.5 block">450 سنة</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Interactive French Reading Coach -->
+        <section id="coach" class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 pb-4">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">القسم الأول • التدريب على الإلقاء</span>
+                    <h2 class="text-2xl font-extrabold text-stone-900">مدرب القراءة بالفرنسية والنطق العربي</h2>
+                    <p class="text-sm text-stone-600 max-w-2xl">
+                        اختر جزءاً من الفقرة للتدرب عليه. يمكنك إظهار أو إخفاء النطق بالحروف العربية والترجمة لاختبار نفسك قبل العرض أمام الأستاذ.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="togglePhoneticBtn" onclick="togglePhonetics()" class="px-3.5 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 transition">
+                        إخفاء النطق العربي
+                    </button>
+                    <button id="toggleTransBtn" onclick="toggleTranslation()" class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-stone-700 text-xs font-bold hover:bg-stone-100 transition">
+                        إخفاء الترجمة
+                    </button>
+                </div>
+            </div>
+
+            <!-- Part Selector Tabs -->
+            <div class="flex flex-wrap gap-2" id="partTabs">
+                <button onclick="selectPart(0)" class="part-tab px-4 py-2.5 rounded-xl font-bold text-sm bg-emerald-800 text-white shadow-sm transition">
+                    1. التعريف بالاكتشاف
+                </button>
+                <button onclick="selectPart(1)" class="part-tab px-4 py-2.5 rounded-xl font-bold text-sm bg-white border border-stone-200 text-stone-700 hover:bg-stoneWarm transition">
+                    2. كيف تحدث التجربة؟
+                </button>
+                <button onclick="selectPart(2)" class="part-tab px-4 py-2.5 rounded-xl font-bold text-sm bg-white border border-stone-200 text-stone-700 hover:bg-stoneWarm transition">
+                    3. النتيجة وأهميتها للبيئة
+                </button>
+                <button onclick="selectPart('all')" class="part-tab px-4 py-2.5 rounded-xl font-bold text-sm bg-white border border-stone-200 text-stone-700 hover:bg-stoneWarm transition">
+                    عرض الفقرة كاملة
+                </button>
+            </div>
+
+            <!-- Dynamic Reading Card Container -->
+            <div id="readingCardsContainer" class="space-y-4"></div>
+        </section>
+
+        <!-- Section 2: Quantitative Data & Visual Comparisons -->
+        <section id="data" class="rounded-3xl bg-white border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="space-y-1.5 border-b border-stone-100 pb-4">
+                <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">القسم الثاني • البيانات والمقارنات العلمية</span>
+                <h2 class="text-2xl font-extrabold text-stone-900">لماذا يُعد هذا الاكتشاف ثورة علمية؟</h2>
+                <p class="text-sm text-stone-600">
+                    توضح هذه الرسوم البيانية التفاعلية الفرق الهائل بين التحلل الطبيعي للبلاستيك وتدخل إنزيم FAST-PETase، بالإضافة إلى تأثير درجة الحرارة على نشاط الإنزيم. مرر الفأرة أو اضغط على النقاط لعرض التفاصيل.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <!-- Chart 1: Time Comparison -->
+                <div class="flex flex-col space-y-3 bg-sand/70 rounded-2xl p-4 sm:p-5 border border-stone-200/70">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-base text-stone-900">مقارنة مدة تفكيك البلاستيك (بالساعات)</h3>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-bold">أسرع بـ 164,000 مرة</span>
+                    </div>
+                    <p class="text-xs text-stone-500">مقارنة بين التحلل في الطبيعة (450 سنة ≈ 3,942,000 ساعة) وبين الإنزيم الجديد (24 ساعة).</p>
+                    <div class="chart-container w-full">
+                        <canvas id="speedChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Temperature Efficiency Curve -->
+                <div class="flex flex-col space-y-3 bg-sand/70 rounded-2xl p-4 sm:p-5 border border-stone-200/70">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-base text-stone-900">تأثير الحرارة على سرعة الإنزيم</h3>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold">الذروة عند 50°C</span>
+                    </div>
+                    <p class="text-xs text-stone-500">يبلغ الإنزيم أقصى كفاءته عند 50 درجة مئوية، لكنه يتلف ويتوقف تماماً إذا تجاوزت الحرارة 65 درجة.</p>
+                    <div class="chart-container w-full">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive 4-Step Class Demo Guide -->
+        <section id="demo" class="rounded-3xl bg-stoneWarm border border-stone-200 p-6 sm:p-8 space-y-6">
+            <div class="space-y-1.5">
+                <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">القسم الثالث • خطة العرض التطبيقي</span>
+                <h2 class="text-2xl font-extrabold text-stone-900">خطوات التجربة التي ستعرضها أمام القسم</h2>
+                <p class="text-sm text-stone-600">
+                    اضغط على كل خطوة بالترتيب لمراجعة ما ستفعله في المحاكاة وما ستشرحه لزملائك والأستاذ.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <!-- Steps Navigation -->
+                <div class="md:col-span-5 space-y-2.5" id="demoStepsList">
+                    <button onclick="selectDemoStep(0)" class="demo-step-btn w-full text-right p-4 rounded-2xl bg-emerald-800 text-white shadow-sm transition flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-extrabold text-sm shrink-0">1</span>
+                        <span class="font-bold text-sm sm:text-base">إضافة قطع البلاستيك (PET)</span>
+                    </button>
+                    <button onclick="selectDemoStep(1)" class="demo-step-btn w-full text-right p-4 rounded-2xl bg-white border border-stone-200 text-stone-800 hover:bg-stone-50 transition flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-extrabold text-sm shrink-0">2</span>
+                        <span class="font-bold text-sm sm:text-base">حقن إنزيم FAST-PETase</span>
+                    </button>
+                    <button onclick="selectDemoStep(2)" class="demo-step-btn w-full text-right p-4 rounded-2xl bg-white border border-stone-200 text-stone-800 hover:bg-stone-50 transition flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-extrabold text-sm shrink-0">3</span>
+                        <span class="font-bold text-sm sm:text-base">ضبط الحرارة عند 50°C</span>
+                    </button>
+                    <button onclick="selectDemoStep(3)" class="demo-step-btn w-full text-right p-4 rounded-2xl bg-white border border-stone-200 text-stone-800 hover:bg-stone-50 transition flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-extrabold text-sm shrink-0">4</span>
+                        <span class="font-bold text-sm sm:text-base">صنع قارورة جديدة (100%)</span>
+                    </button>
+                </div>
+
+                <!-- Active Step Detail Card -->
+                <div class="md:col-span-7 rounded-3xl bg-white border border-stone-200 p-6 sm:p-8 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span id="demoStepBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">الخطوة 1 من 4</span>
+                        <span id="demoStepIcon" class="text-3xl">🧴</span>
+                    </div>
+                    <h3 id="demoStepTitle" class="text-xl sm:text-2xl font-extrabold text-stone-900">إضافة قطع البلاستيك (PET)</h3>
+                    <p id="demoStepDesc" class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                        تضع قطعاً من قارورة بلاستيكية في الكأس المائي. اشرح للقسم أن هذا البلاستيك في الطبيعة يبقى مستقراً لمدة 450 سنة ولا يذوب في الماء وحده.
+                    </p>
+                    <div class="rounded-2xl bg-sand border border-stone-200/80 p-4 space-y-1">
+                        <span class="text-xs font-bold text-amber-800 block">💡 جملة مقترحة لقولها بالفرنسية أثناء هذه الخطوة:</span>
+                        <p id="demoStepFrPhrase" dir="ltr" class="font-fr text-sm font-semibold text-stone-800 text-left">
+                            "D'abord, nous mettons des morceaux de plastique PET dans l'eau."
+                        </p>
+                        <p id="demoStepPhonetic" class="text-xs text-emerald-800 font-bold pt-1">
+                            النطق: دابور، نو ميتون دي مورسو دو بلاستيك بي-أو-تي دون لو.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-stone-200 py-6 text-center text-xs text-stone-500">
+        تم تصميم هذا الدليل التفاعلي لمساعدتك على النجاح في عرض مشروع اللغة الفرنسية حول إنزيم FAST-PETase.
+    </footer>
+
+    <script>
+        const reportParts = [
+            {
+                title: "الجزء الأول: التعريف بالاكتشاف",
+                french: "Face à l'urgence de la pollution plastique mondiale, une découverte scientifique majeure a vu le jour en avril 2022 : l'enzyme FAST-PETase. Mise au point par des ingénieurs et des chimistes de l'Université du Texas grâce à l'intelligence artificielle, cette protéine révolutionnaire est capable de décomposer chimiquement le plastique PET — utilisé dans la majorité des bouteilles et des emballages — en seulement 24 heures, alors que la nature met plusieurs siècles à le dégrader.",
+                phonetic: "فاس آ لورجونس دو لا بولوسيون بلاستيك مونديال، أون ديكوفارت سيونتيفيك ماجور آ فو لو جور أون أفريل دو ميل فانت دو : لونزيم فاست-بيتاز. ميز أو بوان بار ديزانجينيور إي دي شيميست دو لونيفيرسيتي دو تيكساس غراس آ لانتيليجونس أرتيفيسيال، سات بروتيين ريفولوسيونار إي كابابل دو ديكومبوزي شيميكمون لو بلاستيك بي-أو-تي — أوتيليزي دون لا ماجوريتي دي بوتاي إي ديزومبالاج — أون سولمون فانت كاتر أور، ألور كو لا ناتور مي بلوزيور سياكل آ لو ديغرادي.",
+                arabic: "أمام الخطر العاجل لتلوث البلاستيك العالمي، ظهر اكتشاف علمي كبير في أفريل 2022: وهو إنزيم FAST-PETase. طوّر مهندسون وكيميائيون من جامعة تكساس هذا البروتين الثوري بفضل الذكاء الاصطناعي، وهو قادر على تفكيك بلاستيك قارورات الماء (PET) — المستخدم في أغلب القارورات وعلب التغليف — خلال 24 ساعة فقط، بينما تستغرق الطبيعة عدة قرون لتحليله."
+            },
+            {
+                title: "الجزء الثاني: كيف تحدث التجربة الكيميائية؟",
+                french: "Le fonctionnement de cette prouesse repose sur une réaction biochimique appelée la dépolymérisation. À une température modérée de 50 °C, l'enzyme agit comme des ciseaux microscopiques qui coupent les longues chaînes moléculaires du plastique pour les transformer en leurs composants de base (les monomères). Ce procédé est non seulement rapide et économique, mais il consomme également très peu d'énergie par rapport aux méthodes industrielles classiques.",
+                phonetic: "لو فونكسيونمون دو سات برواس روبوز سور أون رياكسيون بيوشيميك أبولي لا ديبوليميريزاسيون. آ أون تومبيراتور موديري دو سانكونت دوغري سيلسيوس، لونزيم آجي كوم دي سيزو ميكروسكوبيك كي كوب لي لونغ شان موليكولار دو بلاستيك بور لي ترونسفورمي أون لور كومبوزون دو باز (لي مونومار). سو بروسيدي إي نون سولمون رابيد إي إيكونوميك، مي إيل كونسوم إيغالمون تري بو دينيرجي بار رابور أو ميتود أندوستريال كلاسيك.",
+                arabic: "يعتمد عمل هذا الإنجاز على تفاعل كيميائي حيوي يُسمى تفكيك البوليمر (la dépolymérisation). عند درجة حرارة معتدلة تبلغ 50 درجة مئوية، يعمل الإنزيم مثل مقص مجهري يقص السلاسل الجزيئية الطويلة للبلاستيك ليحولها إلى مكوناتها الأساسية (المونومرات). هذه الطريقة ليست سريعة واقتصادية فقط، بل تستهلك أيضاً طاقة قليلة جداً مقارنة بالطرق الصناعية التقليدية."
+            },
+            {
+                title: "الجزء الثالث: النتيجة والأهمية للبيئة",
+                french: "Enfin, les molécules récupérées après cette réaction chimique peuvent être réassemblées pour fabriquer un plastique totalement neuf, sans aucune perte de qualité. En combinant la chimie verte et l'intelligence artificielle, l'enzyme FAST-PETase offre ainsi un immense espoir pour bâtir un véritable recyclage circulaire et protéger durablement notre environnement.",
+                phonetic: "أونفان، لي موليكول ريكوبيري أبري سات رياكسيون شيميك بوف إيتر رياسومبلي بور فابريكي أن بلاستيك توتالمون نوف، سون أوكون بارت دو كاليتي. أون كومبينون لا شيمي فارت إي لانتيليجونس أرتيفيسيال، لونزيم فاست-بيتاز أوفر آنسي أن إيمونس إيسبوار بور باتير أن فيريتابل روسيكلاج سيركولار إي بروتيجي دورابلمون نوتر أونفيرونمون.",
+                arabic: "وأخيراً، يمكن إعادة تجميع الجزيئات المسترجعة بعد هذا التفاعل الكيميائي لصنع بلاستيك جديد تماماً، دون أي فقدان في الجودة. ومن خلال الجمع بين الكيمياء الخضراء والذكاء الاصطناعي، يمنحنا إنزيم FAST-PETase أملاً كبيراً لبناء إعادة تدوير كاملة ومستدامة وحماية بيئتنا."
+            }
+        ];
+
+        const demoSteps = [
+            {
+                badge: "الخطوة 1 من 4",
+                icon: "🧴",
+                title: "إضافة قطع البلاستيك (PET)",
+                desc: "تضع قطعاً من قارورة بلاستيكية في الكأس المائي. اشرح للقسم أن هذا البلاستيك في الطبيعة يبقى مستقراً لمدة 450 سنة ولا يذوب في الماء وحده.",
+                fr: "\"D'abord, nous mettons des morceaux de plastique PET dans l'eau.\"",
+                phonetic: "النطق: دابور، نو ميتون دي مورسو دو بلاستيك بي-أو-تي دون لو."
+            },
+            {
+                badge: "الخطوة 2 من 4",
+                icon: "✂️",
+                title: "حقن إنزيم FAST-PETase",
+                desc: "تضغط على زر إضافة الإنزيم الذي طوره العلماء بالذكاء الاصطناعي. وضّح أن الإنزيم يعمل مثل مقص مجهري يقص السلاسل الطويلة للبلاستيك.",
+                fr: "\"Ensuite, nous ajoutons l'enzyme FAST-PETase qui agit comme des ciseaux.\"",
+                phonetic: "النطق: أونسويت، نوزاجوتون لونزيم فاست-بيتاز كي آجي كوم دي سيزو."
+            },
+            {
+                badge: "الخطوة 3 من 4",
+                icon: "🌡️",
+                title: "التحكم في الحرارة عند 50°C",
+                desc: "تحرك شريط الحرارة إلى 50 درجة مئوية، فتلاحظ أن التفاعل يصبح سريعاً جداً وتذوب قطع البلاستيك! ويمكنك رفعه فوق 65°C لتريهم أن الحرارة العالية تُتلف الإنزيم.",
+                fr: "\"À 50 degrés Celsius, la réaction est très rapide et le plastique disparaît.\"",
+                phonetic: "النطق: آ سانكونت دوغري سيلسيوس، لا رياكسيون إي تري رابيد إي لو بلاستيك ديسباري."
+            },
+            {
+                badge: "الخطوة 4 من 4",
+                icon: "♻️",
+                title: "صنع قارورة جديدة (100%)",
+                desc: "عندما يصل التفكك إلى 100% وتتحول القطع إلى مونومرات نقية، تضغط على زر إعادة التدوير فتتجمع الجزيئات من جديد وتصنع قارورة جديدة ونظيفة!",
+                fr: "\"Enfin, nous pouvons fabriquer une nouvelle bouteille 100 % recyclée.\"",
+                phonetic: "النطق: أونفان، نو بوفون فابريكي أون نوفال بوتاي سون بور سون روسيكلي."
+            }
+        ];
+
+        let state = {
+            selectedPart: 0,
+            showPhonetic: true,
+            showTranslation: true,
+            selectedStep: 0
+        };
+
+        function renderReadingCards() {
+            const container = document.getElementById('readingCardsContainer');
+            const partsToRender = state.selectedPart === 'all' ? reportParts : [reportParts[state.selectedPart]];
+
+            container.innerHTML = partsToRender.map((part) => `
+                <article class="rounded-3xl bg-white border border-stone-200 p-6 sm:p-7 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+                        <h3 class="font-extrabold text-lg text-emerald-900">${part.title}</h3>
+                        <span class="text-xs font-semibold text-stone-400">اقرأ ببطء ووضوح</span>
+                    </div>
+
+                    <div dir="ltr" class="font-fr text-base sm:text-lg text-stone-900 leading-relaxed text-left bg-sand/60 p-4 rounded-2xl border border-stone-200/60">
+                        ${part.french}
+                    </div>
+
+                    ${state.showPhonetic ? `
+                    <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200/70 p-4 space-y-1">
+                        <span class="text-xs font-extrabold text-emerald-800 block">🗣️ طريقة النطق بالحروف العربية:</span>
+                        <p class="text-sm sm:text-base text-emerald-950 font-semibold leading-relaxed">${part.phonetic}</p>
+                    </div>
+                    ` : ''}
+
+                    ${state.showTranslation ? `
+                    <div class="rounded-2xl bg-stoneWarm/80 border border-stone-200/70 p-4 space-y-1">
+                        <span class="text-xs font-extrabold text-stone-600 block">📖 الترجمة لفهم المعنى:</span>
+                        <p class="text-sm text-stone-700 leading-relaxed">${part.arabic}</p>
+                    </div>
+                    ` : ''}
+                </article>
+            `).join('');
+        }
+
+        function selectPart(index) {
+            state.selectedPart = index;
+            const tabs = document.querySelectorAll('.part-tab');
+            tabs.forEach((tab, idx) => {
+                const isSelected = (index === 'all' && idx === 3) || (index === idx);
+                if (isSelected) {
+                    tab.className = "part-tab px-4 py-2.5 rounded-xl font-bold text-sm bg-emerald-800 text-white shadow-sm transition";
+                } else {
+                    tab.className = "part-tab px-4 py-2.5 rounded-xl font-bold text-sm bg-white border border-stone-200 text-stone-700 hover:bg-stoneWarm transition";
+                }
+            });
+            renderReadingCards();
+        }
+
+        function togglePhonetics() {
+            state.showPhonetic = !state.showPhonetic;
+            const btn = document.getElementById('togglePhoneticBtn');
+            btn.textContent = state.showPhonetic ? 'إخفاء النطق العربي' : 'إظهار النطق العربي';
+            renderReadingCards();
+        }
+
+        function toggleTranslation() {
+            state.showTranslation = !state.showTranslation;
+            const btn = document.getElementById('toggleTransBtn');
+            btn.textContent = state.showTranslation ? 'إخفاء الترجمة' : 'إظهار الترجمة';
+            renderReadingCards();
+        }
+
+        function selectDemoStep(idx) {
+            state.selectedStep = idx;
+            const step = demoSteps[idx];
+            const buttons = document.querySelectorAll('.demo-step-btn');
+
+            buttons.forEach((btn, i) => {
+                const badgeNum = btn.querySelector('span');
+                if (i === idx) {
+                    btn.className = "demo-step-btn w-full text-right p-4 rounded-2xl bg-emerald-800 text-white shadow-sm transition flex items-center gap-3";
+                    badgeNum.className = "w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-extrabold text-sm shrink-0";
+                } else {
+                    btn.className = "demo-step-btn w-full text-right p-4 rounded-2xl bg-white border border-stone-200 text-stone-800 hover:bg-stone-50 transition flex items-center gap-3";
+                    badgeNum.className = "w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-extrabold text-sm shrink-0";
+                }
+            });
+
+            document.getElementById('demoStepBadge').textContent = step.badge;
+            document.getElementById('demoStepIcon').textContent = step.icon;
+            document.getElementById('demoStepTitle').textContent = step.title;
+            document.getElementById('demoStepDesc').textContent = step.desc;
+            document.getElementById('demoStepFrPhrase').textContent = step.fr;
+            document.getElementById('demoStepPhonetic').textContent = step.phonetic;
+        }
+
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let current = '';
+            words.forEach(w => {
+                if ((current + ' ' + w).trim().length > 16) {
+                    if (current) lines.push(current.trim());
+                    current = w;
+                } else {
+                    current = (current + ' ' + w).trim();
+                }
+            });
+            if (current) lines.push(current.trim());
+            return lines;
+        }
+
+        function initCharts() {
+            Chart.defaults.font.family = "'Cairo', sans-serif";
+            Chart.defaults.color = '#44403c';
+
+            const speedCtx = document.getElementById('speedChart').getContext('2d');
+            new Chart(speedCtx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        wrapLabel('التحلل الطبيعي في البيئة'),
+                        wrapLabel('تفكيك إنزيم FAST-PETase')
+                    ],
+                    datasets: [{
+                        label: 'المدة الزمنية (ساعة)',
+                        data: [3942000, 24],
+                        backgroundColor: ['#a8a29e', '#065f46'],
+                        borderRadius: 10,
+                        barThickness: 46
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    return ctx.dataIndex === 0
+                                        ? ' 450 سنة (حوالي 3,942,000 ساعة)'
+                                        : ' 24 ساعة فقط (يوم واحد)';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'logarithmic',
+                            grid: { color: '#e7e5e4' },
+                            ticks: {
+                                callback: function(value) {
+                                    if (value === 10) return '10 سا';
+                                    if (value === 100) return '100 سا';
+                                    if (value === 10000) return 'سنة';
+                                    if (value === 1000000) return 'قرن';
+                                    return '';
+                                }
+                            }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const tempCtx = document.getElementById('tempChart').getContext('2d');
+            new Chart(tempCtx, {
+                type: 'line',
+                data: {
+                    labels: ['20°C', '30°C', '40°C', '50°C (مثالي)', '60°C', '70°C (تلف)', '80°C'],
+                    datasets: [{
+                        label: 'كفاءة الإنزيم (%)',
+                        data: [15, 35, 72, 100, 60, 5, 0],
+                        borderColor: '#059669',
+                        backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                        borderWidth: 3,
+                        pointBackgroundColor: ['#78716c', '#78716c', '#10b981', '#d97706', '#f59e0b', '#e11d48', '#e11d48'],
+                        pointRadius: 5,
+                        fill: true,
+                        tension: 0.35
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    return ` كفاءة التفكيك: ${ctx.parsed.y}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 110,
+                            grid: { color: '#e7e5e4' },
+                            ticks: { callback: v => v + '%' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderReadingCards();
+            initCharts();
+        });
+    </script>
+</body>
+</html>
